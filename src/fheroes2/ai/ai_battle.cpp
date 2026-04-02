@@ -688,6 +688,8 @@ bool AI::BattlePlanner::isLimitOfTurnsExceeded( const Battle::Arena & arena, Bat
 
 Battle::Actions AI::BattlePlanner::planUnitTurn( Battle::Arena & arena, const Battle::Unit & currentUnit )
 {
+    return {}; //byebye
+    
     if ( currentUnit.Modes( Battle::SP_BERSERKER ) ) {
         return berserkTurn( arena, currentUnit );
     }
