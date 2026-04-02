@@ -688,7 +688,10 @@ bool AI::BattlePlanner::isLimitOfTurnsExceeded( const Battle::Arena & arena, Bat
 
 Battle::Actions AI::BattlePlanner::planUnitTurn( Battle::Arena & arena, const Battle::Unit & currentUnit )
 {
-    return {}; //byebye
+    actions.emplace_back( Battle::Command::SKIP, currentUnit.GetUID() );
+    DEBUG_LOG( DBG_BATTLE, DBG_INFO, currentUnit.GetName() << " skipping the turn" )
+    return actions;  //byebye again
+
     
     if ( currentUnit.Modes( Battle::SP_BERSERKER ) ) {
         return berserkTurn( arena, currentUnit );
