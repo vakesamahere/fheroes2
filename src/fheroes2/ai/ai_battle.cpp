@@ -623,8 +623,9 @@ void AI::BattlePlanner::BattleTurn( Battle::Arena & arena, const Battle::Unit & 
         return;
     }
 
-    const Battle::Actions plannedActions = planUnitTurn( arena, currentUnit );
-    actions.insert( actions.end(), plannedActions.begin(), plannedActions.end() );
+    // Quick test: disable AI aggression in battle.
+    actions.emplace_back( Battle::Command::SKIP, currentUnit.GetUID() );
+    return;
 }
 
 bool AI::BattlePlanner::isLimitOfTurnsExceeded( const Battle::Arena & arena, Battle::Actions & actions )
